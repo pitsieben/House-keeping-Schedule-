@@ -508,6 +508,10 @@
   "1795869086595-vp7j": {
    "t": 1795869086595,
    "text": "🚩 Hritik flagged Pit's morning reset — admin will check"
+  },
+  "1795885478516-d8t8": {
+   "t": 1795885478516,
+   "text": "🙋 Pit can't make the evening reset (Sat 28 Nov) — who takes over?"
   }
  },
  "admin": {
@@ -625,6 +629,11 @@
    "by": "paco",
    "at": 1795768900435,
    "confirmedAt": 1795869045433
+  },
+  "2026-11-28:PM": {
+   "status": "requested",
+   "from": "pit",
+   "at": 1795885478516
   }
  },
  "fakes": {
