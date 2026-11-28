@@ -579,7 +579,10 @@
  },
  "rooms": {
   "hrithik": {
-   "placed": []
+   "placed": [
+    "rug",
+    "poster"
+   ]
   }
  },
  "covers": {
