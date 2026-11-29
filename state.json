@@ -123,6 +123,10 @@
   "2026-11-29:bath": {
    "by": "pit",
    "at": 1795980837512
+  },
+  "2026-11-29:clean:pit": {
+   "by": "pit",
+   "at": 1795980838997
   }
  },
  "swaps": {
@@ -528,6 +532,10 @@
   "1795980837512-iie2": {
    "t": 1795980837512,
    "text": "Pit completed weekly cleaning: shared bathroom (pit & hritik) (late)"
+  },
+  "1795980838997-watn": {
+   "t": 1795980838997,
+   "text": "Pit completed weekly cleaning: kitchen (late)"
   }
  },
  "admin": {
