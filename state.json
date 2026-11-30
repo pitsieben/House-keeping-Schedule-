@@ -135,6 +135,10 @@
   "2026-11-30:AM": {
    "by": "paco",
    "at": 1796034480128
+  },
+  "2026-12-01:plants": {
+   "by": "paco",
+   "at": 1796049374178
   }
  },
  "swaps": {
@@ -552,6 +556,10 @@
   "1796034480128-50r5": {
    "t": 1796034480128,
    "text": "Paco completed morning reset (+10)"
+  },
+  "1796049374178-uxow": {
+   "t": 1796049374178,
+   "text": "Paco completed water the plants (+5)"
   }
  },
  "admin": {
