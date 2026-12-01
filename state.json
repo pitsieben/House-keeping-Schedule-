@@ -647,6 +647,14 @@
     "rug",
     "poster"
    ]
+  },
+  "pit": {
+   "placed": [
+    "lavalamp",
+    "sack",
+    "frame",
+    "rug"
+   ]
   }
  },
  "covers": {
