@@ -596,6 +596,10 @@
   "1796371059178-wjme": {
    "t": 1796371059178,
    "text": "✋ Pit did Hritik's evening reset (Thu 3 Dec)"
+  },
+  "1796371067819-vdxs": {
+   "t": 1796371067819,
+   "text": "✓ Hritik confirmed: Pit did the evening reset (+10)"
   }
  },
  "admin": {
@@ -725,10 +729,11 @@
    "at": 1795885478516
   },
   "2026-12-03:PM": {
-   "status": "claimed",
+   "status": "confirmed",
    "from": "hrithik",
    "by": "pit",
-   "at": 1796371059178
+   "at": 1796371059178,
+   "confirmedAt": 1796371067819
   }
  },
  "fakes": {
