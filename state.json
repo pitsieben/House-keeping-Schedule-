@@ -600,6 +600,10 @@
   "1796371067819-vdxs": {
    "t": 1796371067819,
    "text": "✓ Hritik confirmed: Pit did the evening reset (+10)"
+  },
+  "1796371142636-9jom": {
+   "t": 1796371142636,
+   "text": "✈ Paco is on holiday Fri 4 Dec → Sun 31 Jan"
   }
  },
  "admin": {
@@ -657,6 +661,12 @@
    {
     "from": "2026-11-14",
     "to": "2026-11-15"
+   }
+  ],
+  "paco": [
+   {
+    "from": "2026-12-04",
+    "to": "2027-01-31"
    }
   ]
  },
