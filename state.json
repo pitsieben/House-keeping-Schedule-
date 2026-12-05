@@ -155,6 +155,10 @@
   "2026-12-02:PM": {
    "by": "pit",
    "at": 1796247700609
+  },
+  "2026-12-05:AM": {
+   "by": "pit",
+   "at": 1796477894988
   }
  },
  "swaps": {
@@ -604,6 +608,10 @@
   "1796371142636-9jom": {
    "t": 1796371142636,
    "text": "✈ Paco is on holiday Fri 4 Dec → Sun 31 Jan"
+  },
+  "1796477894988-0c7f": {
+   "t": 1796477894988,
+   "text": "Pit completed morning reset (late)"
   }
  },
  "admin": {
