@@ -159,6 +159,14 @@
   "2026-12-05:AM": {
    "by": "pit",
    "at": 1796477894988
+  },
+  "2026-12-06:AM": {
+   "by": "hrithik",
+   "at": 1796550899988
+  },
+  "2026-12-06:PM": {
+   "by": "hrithik",
+   "at": 1796550900304
   }
  },
  "swaps": {
@@ -612,6 +620,14 @@
   "1796477894988-0c7f": {
    "t": 1796477894988,
    "text": "Pit completed morning reset (late)"
+  },
+  "1796550899988-bu06": {
+   "t": 1796550899988,
+   "text": "Hritik completed morning reset (+10)"
+  },
+  "1796550900304-7vr0": {
+   "t": 1796550900304,
+   "text": "Hritik completed evening reset (+10)"
   }
  },
  "admin": {
