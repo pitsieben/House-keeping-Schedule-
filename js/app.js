@@ -266,10 +266,10 @@ function banners(scores, now) {
     if (hol) h += `<div class="banner">✈ <b>${r.id === ui.me ? 'You are' : `${r.name} is`}</b> on holiday until ${fmtDay(parseYmd(hol.to))}: duties are excused automatically.</div>`;
   }
   for (const r of ROOMMATES) {
-    if (scores[r.id].recentStrikes >= 3) h += `<div class="banner bad">🚨 ${r.name} has ${scores[r.id].recentStrikes} strikes in 30 days — household review + paid-replacement arrangement to agree.</div>`;
+    if (scores[r.id].recentStrikes >= 3) h += `<div class="banner bad">🚨 ${r.name} has ${scores[r.id].recentStrikes} strikes this month — household review + paid-replacement arrangement to agree.</div>`;
   }
   const mine = scores[ui.me];
-  if (mine.recentStrikes === 2) h += `<div class="banner warn">⚠ You're on 2 strikes (30 days). One more triggers a household review.</div>`;
+  if (mine.recentStrikes === 2) h += `<div class="banner warn">⚠ You're on 2 strikes this month. One more triggers a household review. (Strikes reset on the 1st.)</div>`;
   return h;
 }
 
@@ -675,7 +675,7 @@ function ranksView(scores) {
     <tr><td>🦹 Steal a faked duty (do it yourself within ${POINTS.stealWindowHours} h)</td><td class="plus">its points</td></tr>
     <tr><td>⇄ Swap accepted before the deadline</td><td>no penalty</td></tr>
     <tr><td>🛡 Genuine emergency (excused by a roommate)</td><td>no penalty</td></tr>
-    <tr><td>🚨 3 strikes in 30 days</td><td class="minus">household review</td></tr>
+    <tr><td>🚨 3 strikes in one month (reset on the 1st)</td><td class="minus">household review</td></tr>
   </tbody></table>
   <p class="tiny muted">Levels (each needs twice the XP of the one before): ${LEVELS.slice(0, 7).map((l, i) => `${i} ${l.title} (${l.xp} XP)`).join(' · ')} … Penalties start ${fmtDay(parseYmd(CONFIG.penaltyStart))}.</p>`;
 }
@@ -760,7 +760,7 @@ function rulesView() {
   <div class="card"><b>Weekly cleaning (Sun 8 pm)</b><p class="tiny">${JOBS.map((j) => `${j.emoji} <b>${esc(j.name)}</b>: ${esc(j.desc)}`).join('<br>')}</p><p class="tiny muted">Assignments rotate weekly.</p><p class="tiny">${BATHROOM.emoji} <b>${esc(BATHROOM.name)}</b>: ${esc(BATHROOM.desc)} Alternates Hritik → Pit every week, starting Sun 22 Nov. <b>No points</b> for doing it (it isn't shared with Paco) and <b>half</b> the usual penalty if it isn't done (${Math.round(POINTS.miss.clean / 2)}, caught fake ${Math.round(POINTS.miss.clean / 2) * POINTS.fakeMultiplier}) plus a strike.</p></div>
   <div class="card"><b>Laundry priority</b><p class="tiny">Sun–Mon Hritik · Tue–Wed Paco · Thu open · Fri–Sat Pit. Priority, not obligation — swap directly by agreement; remove laundry promptly.</p></div>
   <div class="card"><b>Can't make it? Take-overs</b><p class="tiny">Tap <b>🙋 Can't make it</b> on your duty, at the latest 4 h before the deadline (weekly cleaning: by the end of the day before), so someone has time to take over: anyone can tap <b>I'll take over</b> before the deadline, and then it's their duty (their points, their penalty if they skip it). Limit per month: ${CANT_MAKE_IT_LIMITS.reset}× for house-captain duties, ${CANT_MAKE_IT_LIMITS.clean}× for weekly cleaning. If nobody takes it, you get no penalty and no points (or do it yourself after all and still get the points). Already did someone else's duty, e.g. cleared the kitchen after cooking? Tap <b>✋ I did this one</b> (up to ${POINTS.claimWindowHours} h after the deadline): once the owner confirms (or after ${POINTS.claimAutoConfirmHours} h without an answer) you get the points and they get no penalty.</p></div>
-  <div class="card"><b>Swaps & strikes</b><p class="tiny">Swaps must be confirmed (accepted) BEFORE the deadline — a notice without acceptance is not a swap. An unfinished duty without a confirmed swap is a strike; genuine emergencies are excused by a roommate. Max three pairs of shoes each at the entrance. Three strikes in a rolling 30 days → household review + agreed paid-replacement plan.</p>
+  <div class="card"><b>Swaps & strikes</b><p class="tiny">Swaps must be confirmed (accepted) BEFORE the deadline — a notice without acceptance is not a swap. An unfinished duty without a confirmed swap is a strike; genuine emergencies are excused by a roommate. Max three pairs of shoes each at the entrance. Three strikes in one calendar month (they reset on the 1st) → household review + agreed paid-replacement plan.</p>
   <p class="tiny muted">Compensation amounts need all three of you to agree. Trial review: 23 Nov · 30-day review: ~10 Dec. The goal is a clean home, not fines.</p></div>
   ${holidayCard()}
   <div class="card"><b>Account</b><p class="tiny muted">Playing as ${person(ui.me).name} · ${store.mode === 'cloud' ? (store.canWrite ? '☁ synced via GitHub' : '👀 read-only (no token)') : '💾 offline — changes are queued'}${store.pending.length ? ` · ${store.pending.length} waiting to upload` : ''}</p>

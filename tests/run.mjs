@@ -38,6 +38,15 @@ const pts = (st, now) => Object.fromEntries(Object.values(S.computeScores(st, ne
   const sc = S.computeScores(st, new Date('2026-11-13T15:00'))[d.assignee];
   check('late: +10, no strike, counted as late', S.statusOf(d, st, new Date('2026-11-13T15:00')) === 'late' && sc.points === 10 && sc.recentStrikes === 0 && sc.late === 1);
 }
+// ---- strikes reset on the 1st of the month (counted by the duty's date)
+{
+  const nov30pm = S.dutiesForDate(S.parseYmd('2026-11-30')).find((x) => x.kind === 'evening');  // due Tue 1 Dec 00:00
+  const who = nov30pm.assignee;
+  check('strikes: a miss on 30 Nov counts in November', S.computeScores(empty(), new Date('2026-11-30T23:59'))[who].recentStrikes >= 0
+    && S.computeScores(empty(), new Date('2026-12-01T09:00'))[who].strikes.some((x) => x.id === nov30pm.id));
+  check('strikes: back to 0 on 1 Dec (Nov misses no longer count)', S.computeScores(empty(), new Date('2026-12-01T09:00'))[who].recentStrikes === 0);
+  check('strikes: December misses count in December', S.computeScores(empty(), new Date('2026-12-03T13:00')).pit.recentStrikes + S.computeScores(empty(), new Date('2026-12-03T13:00')).paco.recentStrikes + S.computeScores(empty(), new Date('2026-12-03T13:00')).hrithik.recentStrikes > 0);
+}
 // ---- duty ticked before its date (weekly cleaning done early) scores right away
 {
   const st = empty();

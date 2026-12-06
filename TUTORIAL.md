@@ -61,7 +61,7 @@ Everyone starts **on earth (0 points)**. Points push you **up** through the clou
 | ❗ Ticked as done but **didn't actually do it** (caught) | **double penalty** (−30 / −60) + strike |
 | 🦹 Stole a faked duty (did it yourself) | **+ its points** |
 
-The ❤❤❤ under your name are your strikes. **3 strikes in 30 days** means a household review.
+The ❤❤❤ under your name are your strikes. **3 strikes in one month** means a household review. Strikes reset on the **1st of every month**.
 
 The **Ranks** tab has the details: streaks, badges and levels.
 

@@ -330,8 +330,9 @@ export function computeScores(state, now = new Date()) {
     }
   }
   for (const o of Object.values(out)) {
-    const cutoff = now.getTime() - 30 * 864e5;
-    o.recentStrikes = o.strikes.filter((s) => s.at >= cutoff).length;
+    // strikes reset on the 1st of every month: only this calendar month's strikes count (by the duty's date)
+    const month = ymd(now).slice(0, 7);
+    o.recentStrikes = o.strikes.filter((s) => s.id.slice(0, 7) === month).length;
     Object.assign(o, levelFor(o.xp));
   }
   return out;

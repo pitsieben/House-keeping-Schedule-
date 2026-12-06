@@ -1,6 +1,8 @@
 // "What's new" board in the app (Rules tab). Newest first. Add an entry for every change roommates notice.
 // id: unique and increasing; used to show "new" notes since your last visit.
 export const CHANGELOG = [
+  { id: 34, date: '2026-12-06', emoji: '🗓', title: 'Strikes reset every month',
+    text: 'Strikes now count per calendar month and go back to zero on the 1st (instead of the last 30 days). 3 strikes in one month still means a household review.' },
   { id: 33, date: '2026-12-06', emoji: '🟠', title: 'Late is no longer a strike',
     text: 'Done a duty late? You still get the points and there is no strike or penalty anymore. It only breaks your streak and the Perfect Week.' },
   { id: 32, date: '2026-11-22', emoji: '⛪', title: 'Solid skyline, hazy window view',
