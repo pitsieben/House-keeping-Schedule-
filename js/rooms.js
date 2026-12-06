@@ -50,7 +50,7 @@ function monthStats(state, key, now) {
       if (d.kind !== 'clean') ((perDay[d.date] ||= {})[who] ||= []).push(d.kind);
       const sw = state.swaps?.[d.id];
       if (sw && sw.status === 'accepted' && sw.to === who) o.team++;
-    } else if (st === 'late') { o.late++; o.pts += Math.round(missPoints(d) / 2); o.streak = 0; }
+    } else if (st === 'late') { o.late++; o.pts += donePoints(d); o.streak = 0; }
     else if (st === 'missed') { o.missed++; o.pts += missPoints(d); o.streak = 0; }
     else if (st === 'fake') {
       o.fakes++; o.pts += missPoints(d) * POINTS.fakeMultiplier; o.streak = 0;
