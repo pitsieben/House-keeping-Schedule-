@@ -5,7 +5,7 @@
 A roommate chore game for Paco · Pit · Hritik, built from the *House System* PDFs (10–23 Nov 2026 trial).
 
 - **House Captain rota** (morning + evening resets), **weekly cleaning boss** (rotates every week), **laundry priority** — all computed from the rules, matching the fridge calendar.
-- **Points & leaderboard**: on-time duties earn points, missed ones cost points + a strike, 3 strikes in 30 days triggers the household review. Levels, streaks, badges, crown for the leader.
+- **Points & leaderboard**: on-time duties earn points, missed ones cost points + a strike, 3 strikes in a calendar month (reset on the 1st) triggers the household review. Levels, streaks, badges, crown for the leader.
 - **Swaps** that follow your rule (must be *accepted* before the deadline) and emergency excuses.
 - **Pixel heroes** of the three of you on the dashboard.
 - **Apple Calendar**: subscribe once, every turn shows up with an alert on your phone.

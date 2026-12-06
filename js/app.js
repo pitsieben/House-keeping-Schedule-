@@ -100,7 +100,7 @@ function tokenFormHtml() {
 
 function statusChip(st, duty, now) {
   const map = {
-    done: ['✔ On time', 'ok'], late: ['✔ Late (strike)', 'warn'], missed: ['✖ Missed', 'bad'],
+    done: ['✔ On time', 'ok'], late: ['✔ Done late', 'ok'], missed: ['✖ Missed', 'bad'],
     excused: ['🛡 Excused', 'ok'], open: [`⏳ ${countdown(duty.deadline - now)} left`, 'open'],
     future: ['🔒 Not open yet', 'muted'], pregame: ['— pre-game', 'muted'],
     fake: ['🤥 Fake — caught', 'bad'], holiday: ['✈ On holiday', 'ok'], claimed: ['✋ Waiting for OK', 'open'], skipped: ['🥀 Not watered', 'muted'], released: ['🙋 Not done · no penalty', 'muted'],
@@ -126,7 +126,7 @@ function dutyCard(duty, now, opts = {}) {
   let actions = '';
   if (mine && !done && !['future', 'excused', 'fake', 'holiday', 'claimed'].includes(st)) {
     const late = st === 'missed';
-    actions += `<button class="btn ${late ? 'warn' : 'go'}" data-act="done" data-id="${duty.id}">${late ? 'Mark done (late)' : (pts ? `✔ Done +${pts}` : '✔ Done (no points)')}</button>`;
+    actions += `<button class="btn ${late ? 'warn' : 'go'}" data-act="done" data-id="${duty.id}">${late ? (pts ? `✔ Done late +${pts}` : '✔ Done late') : (pts ? `✔ Done +${pts}` : '✔ Done (no points)')}</button>`;
     if (st === 'open' && !(sw && sw.status === 'pending')) actions += `<button class="btn ghost" data-act="swapopen" data-id="${duty.id}">⇄ Swap</button>`;
   }
   if (mine && done) actions += `<button class="btn ghost" data-act="undo" data-id="${duty.id}">Undo</button>`;
@@ -266,10 +266,10 @@ function banners(scores, now) {
     if (hol) h += `<div class="banner">✈ <b>${r.id === ui.me ? 'You are' : `${r.name} is`}</b> on holiday until ${fmtDay(parseYmd(hol.to))}: duties are excused automatically.</div>`;
   }
   for (const r of ROOMMATES) {
-    if (scores[r.id].recentStrikes >= 3) h += `<div class="banner bad">🚨 ${r.name} has ${scores[r.id].recentStrikes} strikes in 30 days — household review + paid-replacement arrangement to agree.</div>`;
+    if (scores[r.id].recentStrikes >= 3) h += `<div class="banner bad">🚨 ${r.name} has ${scores[r.id].recentStrikes} strikes this month — household review + paid-replacement arrangement to agree.</div>`;
   }
   const mine = scores[ui.me];
-  if (mine.recentStrikes === 2) h += `<div class="banner warn">⚠ You're on 2 strikes (30 days). One more triggers a household review.</div>`;
+  if (mine.recentStrikes === 2) h += `<div class="banner warn">⚠ You're on 2 strikes this month. One more triggers a household review. (Strikes reset on the 1st.)</div>`;
   return h;
 }
 
@@ -670,12 +670,12 @@ function ranksView(scores) {
     <tr><td>✨ Clean Sweep (both resets, same day)</td><td class="plus">+${POINTS.cleanSweep}</td></tr>
     <tr><td>🏆 Perfect Week (all your duties on time, by you: no excuses, holidays, swaps or take-overs)</td><td class="plus">+${POINTS.perfectWeek}</td></tr>
     <tr><td>❌ Missed reset / weekly cleaning</td><td class="minus">${POINTS.miss.morning} / ${POINTS.miss.clean} + strike</td></tr>
-    <tr><td>🟠 Done late</td><td class="minus">half penalty + strike</td></tr>
+    <tr><td>🟠 Done late</td><td class="plus">still the points, no strike</td></tr>
     <tr><td>🤥 Ticked but not really done (caught by the admin)</td><td class="minus">${POINTS.fakeMultiplier}× penalty + strike</td></tr>
     <tr><td>🦹 Steal a faked duty (do it yourself within ${POINTS.stealWindowHours} h)</td><td class="plus">its points</td></tr>
     <tr><td>⇄ Swap accepted before the deadline</td><td>no penalty</td></tr>
     <tr><td>🛡 Genuine emergency (excused by a roommate)</td><td>no penalty</td></tr>
-    <tr><td>🚨 3 strikes in 30 days</td><td class="minus">household review</td></tr>
+    <tr><td>🚨 3 strikes in one month (reset on the 1st)</td><td class="minus">household review</td></tr>
   </tbody></table>
   <p class="tiny muted">Levels (each needs twice the XP of the one before): ${LEVELS.slice(0, 7).map((l, i) => `${i} ${l.title} (${l.xp} XP)`).join(' · ')} … Penalties start ${fmtDay(parseYmd(CONFIG.penaltyStart))}.</p>`;
 }
@@ -757,10 +757,10 @@ function rulesView() {
   <h2>📜 The House System</h2>
   <div class="card"><b>House Captain</b><p class="tiny">One roommate is captain each day and does the morning reset (before leaving, ~5–10 min) and the evening reset (by midnight, ~10–15 min). Mon–Tue Paco · Wed Pit · Thu Hritik · Fri rotates · Sat Pit · Sun Hritik.</p>
   <p class="tiny muted">The captain isn't responsible for someone else's cooking mess or belongings.</p></div>
-  <div class="card"><b>Weekly cleaning (Sun 8 pm)</b><p class="tiny">${JOBS.map((j) => `${j.emoji} <b>${esc(j.name)}</b>: ${esc(j.desc)}`).join('<br>')}</p><p class="tiny muted">Assignments rotate weekly.</p><p class="tiny">${BATHROOM.emoji} <b>${esc(BATHROOM.name)}</b>: ${esc(BATHROOM.desc)} Alternates Hritik → Pit every week, starting Sun 22 Nov. <b>No points</b> for doing it (it isn't shared with Paco) and <b>half</b> the usual penalty if it isn't done (${Math.round(POINTS.miss.clean / 2)}, late ${Math.round(POINTS.miss.clean / 4)}, caught fake ${Math.round(POINTS.miss.clean / 2) * POINTS.fakeMultiplier}) plus a strike.</p></div>
+  <div class="card"><b>Weekly cleaning (Sun 8 pm)</b><p class="tiny">${JOBS.map((j) => `${j.emoji} <b>${esc(j.name)}</b>: ${esc(j.desc)}`).join('<br>')}</p><p class="tiny muted">Assignments rotate weekly.</p><p class="tiny">${BATHROOM.emoji} <b>${esc(BATHROOM.name)}</b>: ${esc(BATHROOM.desc)} Alternates Hritik → Pit every week, starting Sun 22 Nov. <b>No points</b> for doing it (it isn't shared with Paco) and <b>half</b> the usual penalty if it isn't done (${Math.round(POINTS.miss.clean / 2)}, caught fake ${Math.round(POINTS.miss.clean / 2) * POINTS.fakeMultiplier}) plus a strike.</p></div>
   <div class="card"><b>Laundry priority</b><p class="tiny">Sun–Mon Hritik · Tue–Wed Paco · Thu open · Fri–Sat Pit. Priority, not obligation — swap directly by agreement; remove laundry promptly.</p></div>
   <div class="card"><b>Can't make it? Take-overs</b><p class="tiny">Tap <b>🙋 Can't make it</b> on your duty, at the latest 4 h before the deadline (weekly cleaning: by the end of the day before), so someone has time to take over: anyone can tap <b>I'll take over</b> before the deadline, and then it's their duty (their points, their penalty if they skip it). Limit per month: ${CANT_MAKE_IT_LIMITS.reset}× for house-captain duties, ${CANT_MAKE_IT_LIMITS.clean}× for weekly cleaning. If nobody takes it, you get no penalty and no points (or do it yourself after all and still get the points). Already did someone else's duty, e.g. cleared the kitchen after cooking? Tap <b>✋ I did this one</b> (up to ${POINTS.claimWindowHours} h after the deadline): once the owner confirms (or after ${POINTS.claimAutoConfirmHours} h without an answer) you get the points and they get no penalty.</p></div>
-  <div class="card"><b>Swaps & strikes</b><p class="tiny">Swaps must be confirmed (accepted) BEFORE the deadline — a notice without acceptance is not a swap. An unfinished duty without a confirmed swap is a strike; genuine emergencies are excused by a roommate. Max three pairs of shoes each at the entrance. Three strikes in a rolling 30 days → household review + agreed paid-replacement plan.</p>
+  <div class="card"><b>Swaps & strikes</b><p class="tiny">Swaps must be confirmed (accepted) BEFORE the deadline — a notice without acceptance is not a swap. An unfinished duty without a confirmed swap is a strike; genuine emergencies are excused by a roommate. Max three pairs of shoes each at the entrance. Three strikes in one calendar month (they reset on the 1st) → household review + agreed paid-replacement plan.</p>
   <p class="tiny muted">Compensation amounts need all three of you to agree. Trial review: 23 Nov · 30-day review: ~10 Dec. The goal is a clean home, not fines.</p></div>
   ${holidayCard()}
   <div class="card"><b>Account</b><p class="tiny muted">Playing as ${person(ui.me).name} · ${store.mode === 'cloud' ? (store.canWrite ? '☁ synced via GitHub' : '👀 read-only (no token)') : '💾 offline — changes are queued'}${store.pending.length ? ` · ${store.pending.length} waiting to upload` : ''}</p>
@@ -984,8 +984,8 @@ const actions = {
     const now = getNow(), d = findDuty(el.dataset.id);
     store.complete(d.id, ui.me, now.getTime());
     const on = now <= d.deadline;
-    store.say(`${person(ui.me).name} completed ${dutyTitle(d).toLowerCase()}${on ? (donePoints(d) ? ` (+${donePoints(d)})` : '') : ' (late)'}`, now.getTime());
-    toast(on ? (donePoints(d) ? `+${donePoints(d)} points! 🎉` : 'Done ✓ (no points for this one, but no penalty)') : 'Logged — late, so the strike stands.');
+    store.say(`${person(ui.me).name} completed ${dutyTitle(d).toLowerCase()}${on ? '' : ' (late)'}${donePoints(d) ? ` (+${donePoints(d)})` : ''}`, now.getTime());
+    toast(donePoints(d) ? `+${donePoints(d)} points!${on ? ' 🎉' : ' (late, but it counts)'}` : 'Done ✓ (no points for this one, but no penalty)');
   },
   undo: (el) => { store.undo(el.dataset.id); },
   excuse: (el) => {

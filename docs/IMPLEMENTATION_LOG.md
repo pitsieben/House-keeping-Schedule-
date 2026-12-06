@@ -229,3 +229,12 @@ Template (one entry per completed step, newest last):
 ### 2026-11-22 Skyline opaque, hazy room window (detailed Sagrada reverted)
 - Changed: reverted the separate detailed Sagrada Família sprites (user preferred the original skyline drawing); `.scene .skyline` no longer semi-transparent (opacity/saturate removed); room window: `.haze` layer (light by day, bluish at night) and the city slightly faded. Changelog #32.
 - Checked: headless leaderboard by day/night (118/98/78) and room window; `npm test` passes.
+
+### 2026-12-06 Late is no longer a strike
+- Changed: `js/schedule.js` `statusOf`: any completion after the deadline is `late` (no more `released` for late ticks); `computeScores`: late = `donePoints` (+ XP), no strike, no penalty, breaks the streak (and the strict perfect week). `js/rooms.js` month points the same. `js/app.js`: chip "✔ Done late", button "✔ Done late +10", toast, log line, points table, bathroom text. TUTORIAL table, changelog #33 (and #24 text).
+- Checked: `npm test` ALL CHECKS PASSED (81; 2 checks updated to the new rule, 1 added); live `state.json` (7 late duties): Paco 199 → 250 (strikes 3 → 0), Pit 206 → 240 (3 → 1), Hritik 111 → 145 (6 → 4); headless Today + Ranks, no page errors.
+- Not verified: on a real phone.
+
+### 2026-12-06 Strikes reset on the 1st of the month
+- Changed: `js/schedule.js` `recentStrikes` = strikes whose duty date is in the current calendar month (was: rolling 30 days by deadline time, so a 31st evening due at midnight stays in its own month). Banners, points table, rules text, TUTORIAL, README, changelog #34.
+- Checked: `npm test` ALL CHECKS PASSED (84, incl. 3 month-reset checks); live `state.json` on 6 Dec (with the late fix): Paco 0, Pit 1, Hritik 1 strikes (main: 3 / 3 / 6).

@@ -31,6 +31,22 @@ const pts = (st, now) => Object.fromEntries(Object.values(S.computeScores(st, ne
   const pre = S.dutiesForDate(S.parseYmd('2026-11-11')).find((x) => x.kind === 'evening');
   check('pre-game evening (11 Nov, deadline 12 Nov 00:00) still has no penalty', S.statusOf(pre, empty(), new Date('2026-11-12T08:00')) === 'pregame');
 }
+// ---- done late: still the points, no strike, no penalty (breaks the streak)
+{
+  const d = S.dutiesForDate(S.parseYmd('2026-11-13')).find((x) => x.kind === 'morning');
+  const st = empty(); st.completions[d.id] = { by: d.assignee, at: d.deadline.getTime() + 2 * 3600e3 };
+  const sc = S.computeScores(st, new Date('2026-11-13T15:00'))[d.assignee];
+  check('late: +10, no strike, counted as late', S.statusOf(d, st, new Date('2026-11-13T15:00')) === 'late' && sc.points === 10 && sc.recentStrikes === 0 && sc.late === 1);
+}
+// ---- strikes reset on the 1st of the month (counted by the duty's date)
+{
+  const nov30pm = S.dutiesForDate(S.parseYmd('2026-11-30')).find((x) => x.kind === 'evening');  // due Tue 1 Dec 00:00
+  const who = nov30pm.assignee;
+  check('strikes: a miss on 30 Nov counts in November', S.computeScores(empty(), new Date('2026-11-30T23:59'))[who].recentStrikes >= 0
+    && S.computeScores(empty(), new Date('2026-12-01T09:00'))[who].strikes.some((x) => x.id === nov30pm.id));
+  check('strikes: back to 0 on 1 Dec (Nov misses no longer count)', S.computeScores(empty(), new Date('2026-12-01T09:00'))[who].recentStrikes === 0);
+  check('strikes: December misses count in December', S.computeScores(empty(), new Date('2026-12-03T13:00')).pit.recentStrikes + S.computeScores(empty(), new Date('2026-12-03T13:00')).paco.recentStrikes + S.computeScores(empty(), new Date('2026-12-03T13:00')).hrithik.recentStrikes > 0);
+}
 // ---- duty ticked before its date (weekly cleaning done early) scores right away
 {
   const st = empty();
@@ -133,7 +149,7 @@ const pts = (st, now) => Object.fromEntries(Object.values(S.computeScores(st, ne
   const s2 = req('15:00'); s2.completions[pm.id] = { by: 'pit', at: new Date('2026-11-18T23:00').getTime() };
   check('released: did it yourself after all → +10 as usual', S.statusOf(pm, s2, after) === 'done' && S.computeScores(s2, after).pit.points === base.pit.points + 25);
   const s3 = req('15:00'); s3.completions[pm.id] = { by: 'pit', at: new Date('2026-11-19T01:00').getTime() };
-  check('released: did it late after asking in time → no penalty either', S.statusOf(pm, s3, after) === 'released');
+  check('released: did it late after asking in time → counts as late (points, no strike)', S.statusOf(pm, s3, after) === 'late' && S.computeScores(s3, after).pit.points === base.pit.points + 25);
 }
 // ---- monthly "can't make it" limits: 3× resets, 1× weekly cleaning
 {
@@ -189,7 +205,7 @@ const pts = (st, now) => Object.fromEntries(Object.values(S.computeScores(st, ne
     const st = empty(); st.completions[b.id] = { by: 'pit', at: b.deadline - 3600e3 };
     check('bathroom done → 0 points (no penalty: +15 vs missed)', S.computeScores(st, after).pit.points === base.pit.points + 15);
     const st2 = empty(); st2.completions[b.id] = { by: 'pit', at: b.deadline + 3600e3 };
-    check('bathroom late → −7 + strike (half of half)', S.computeScores(st2, after).pit.points === base.pit.points + 8 && S.computeScores(st2, after).pit.recentStrikes === base.pit.recentStrikes);
+    check('bathroom late → 0 points, no penalty, no strike', S.computeScores(st2, after).pit.points === base.pit.points + 15 && S.computeScores(st2, after).pit.recentStrikes === base.pit.recentStrikes - 1);
     check('bathroom missed → −15 (half penalty)', S.missPoints(b) === -15 && S.statusOf(b, empty(), after) === 'missed');
     const st3 = empty(); st3.completions[b.id] = { by: 'pit', at: b.deadline - 3600e3 }; st3.fakes = { [b.id]: { by: 'hrithik', at: 1 } };
     check('bathroom caught fake → −30 (not −60)', S.computeScores(st3, after).pit.points === base.pit.points - 15);

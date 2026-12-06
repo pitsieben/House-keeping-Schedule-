@@ -42,7 +42,7 @@ export const POINTS = {
 };
 
 // Shared bathroom of Pit & Hritik: weekly, alternating, starting with Hritik on Sun 22 Nov 2026.
-// Not shared with Paco and not a shared space: no points when done, and half the usual penalty if not (−15 / late −7 / fake −30, + strike).
+// Not shared with Paco and not a shared space: no points when done, and half the usual penalty if not (−15 / fake −30, + strike).
 export const BATHROOM = {
   id: 'bathroom', name: 'Shared bathroom (Pit & Hritik)', emoji: '🚿', start: '2026-11-22', people: ['hrithik', 'pit'],
   desc: 'Toilet, sink, mirror, shower/tub and tiles; empty the bin; wash the floor; fresh towels if needed.',
@@ -51,7 +51,7 @@ export const BATHROOM = {
 // Plants: once a week, Monday or Tuesday (due Tuesday midnight). Anyone can do it; whoever does it gets the points.
 /** Points for doing a duty (0 for duties marked noPoints, e.g. the private bathroom). */
 export const donePoints = (duty) => (duty.noPoints ? 0 : POINTS.done[duty.kind]);
-/** Penalty for missing a duty (halved for halfPenalty duties, e.g. the private bathroom). Late = half of this, fake = ×fakeMultiplier. */
+/** Penalty for missing a duty (halved for halfPenalty duties, e.g. the private bathroom). Fake = ×fakeMultiplier; late = no penalty. */
 export const missPoints = (duty) => (duty.halfPenalty ? Math.round(POINTS.miss[duty.kind] / 2) : POINTS.miss[duty.kind]);
 
 export const PLANTS = { start: '2026-11-16', emoji: '🪴', name: 'Water the plants', desc: 'Water all the plants in the flat. Monday or Tuesday, anyone.' };
@@ -213,7 +213,7 @@ export function statusOf(duty, state, now = new Date()) {
   const base = duty.anyone ? null : baseAssigneeOf(duty, state);
   const releasedInTime = cv?.status === 'requested' && cv.at <= cantMakeItUntil(duty).getTime() && withinQuota(state, cv.from, duty);
   const awayFree = !!base && !!awayOf(state, base, duty.date) && !holidayOf(state, base, duty.date) && !coverActive(cv, duty);
-  if (c) return c.at <= duty.deadline.getTime() ? 'done' : releasedInTime || awayFree ? 'released' : 'late';
+  if (c) return c.at <= duty.deadline.getTime() ? 'done' : 'late';   // late still counts: points, no strike
   if (duty.anyone) return now < duty.opens ? 'future' : now > duty.deadline ? 'skipped' : 'open'; // shared bonus task: no penalty
   if (holidayOf(state, assigneeOf(duty, state), duty.date)) return 'holiday'; // away: automatically excused
   if (state?.excused?.[duty.id]) return 'excused';
@@ -288,9 +288,9 @@ export function computeScores(state, now = new Date()) {
       if (duty.kind === 'morning' && c && new Date(c.at).getHours() < 9) o.earlyBird++;
       if (duty.kind !== 'clean') ((perDay[duty.date] ||= {})[who] ||= []).push(duty.kind);
     } else if (st === 'late') {
-      if (duty.date < CONFIG.penaltyStart) continue;
-      o.points += Math.round(missPoints(duty) / 2); o.late++; o.streak = 0;
-      o.strikes.push({ id: duty.id, at: duty.deadline.getTime(), kind: duty.kind, late: true });
+      // done late: you still get the points and no strike (it only breaks the streak and the perfect week)
+      const p = donePoints(duty);
+      o.points += p; o.xp += p; o.late++; o.streak = 0;
     } else if (st === 'missed') {
       o.points += missPoints(duty); o.missed++; o.streak = 0;
       o.strikes.push({ id: duty.id, at: duty.deadline.getTime(), kind: duty.kind });
@@ -330,8 +330,9 @@ export function computeScores(state, now = new Date()) {
     }
   }
   for (const o of Object.values(out)) {
-    const cutoff = now.getTime() - 30 * 864e5;
-    o.recentStrikes = o.strikes.filter((s) => s.at >= cutoff).length;
+    // strikes reset on the 1st of every month: only this calendar month's strikes count (by the duty's date)
+    const month = ymd(now).slice(0, 7);
+    o.recentStrikes = o.strikes.filter((s) => s.id.slice(0, 7) === month).length;
     Object.assign(o, levelFor(o.xp));
   }
   return out;
