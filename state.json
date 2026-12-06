@@ -175,6 +175,10 @@
   "2026-12-05:PM": {
    "by": "pit",
    "at": 1796584230082
+  },
+  "2026-12-06:clean:pit": {
+   "by": "pit",
+   "at": 1796584234149
   }
  },
  "swaps": {
@@ -644,6 +648,10 @@
   "1796584230082-mzts": {
    "t": 1796584230082,
    "text": "Pit completed evening reset (late)"
+  },
+  "1796584234149-w1yd": {
+   "t": 1796584234149,
+   "text": "Pit completed weekly cleaning: living room / entrance / hallway (late)"
   }
  },
  "admin": {
