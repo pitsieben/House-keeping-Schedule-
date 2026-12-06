@@ -171,6 +171,10 @@
   "2026-12-06:clean:hrithik": {
    "by": "hrithik",
    "at": 1796550907495
+  },
+  "2026-12-05:PM": {
+   "by": "pit",
+   "at": 1796584230082
   }
  },
  "swaps": {
@@ -636,6 +640,10 @@
   "1796550907495-htks": {
    "t": 1796550907495,
    "text": "Hritik completed weekly cleaning: terrace / remaining floors (+30)"
+  },
+  "1796584230082-mzts": {
+   "t": 1796584230082,
+   "text": "Pit completed evening reset (late)"
   }
  },
  "admin": {
