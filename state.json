@@ -680,6 +680,10 @@
   "1796940014680-eymy": {
    "t": 1796940014680,
    "text": "✋ Pit did Hritik's morning reset (Thu 10 Dec)"
+  },
+  "1796940030687-48od": {
+   "t": 1796940030687,
+   "text": "✓ Hritik confirmed: Pit did the morning reset (+10)"
   }
  },
  "admin": {
@@ -822,10 +826,11 @@
    "confirmedAt": 1796371067819
   },
   "2026-12-10:AM": {
-   "status": "claimed",
+   "status": "confirmed",
    "from": "hrithik",
    "by": "pit",
-   "at": 1796940014680
+   "at": 1796940014680,
+   "confirmedAt": 1796940030687
   }
  },
  "fakes": {
