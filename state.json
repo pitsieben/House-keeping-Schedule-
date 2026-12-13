@@ -215,6 +215,10 @@
   "2026-12-13:PM": {
    "by": "hrithik",
    "at": 1797177109875
+  },
+  "2026-12-13:clean:hrithik": {
+   "by": "hrithik",
+   "at": 1797177111637
   }
  },
  "swaps": {
@@ -732,6 +736,10 @@
   "1797177109875-p3wo": {
    "t": 1797177109875,
    "text": "Hritik completed evening reset (+10)"
+  },
+  "1797177111637-su5t": {
+   "t": 1797177111637,
+   "text": "Hritik completed weekly cleaning: kitchen (+30)"
   }
  },
  "admin": {
