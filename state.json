@@ -747,35 +747,10 @@
  },
  "flags": {},
  "messages": {
-  "1794928767826-pit": {
-   "from": "pit",
-   "text": "Hello familia",
-   "at": 1794928767826,
-   "closed": {
-    "pit": 1794928802470,
-    "paco": 1795176741935,
-    "hrithik": 1795346582609
-   }
-  },
-  "1795166484031-paco": {
-   "from": "paco",
-   "text": "Why are you in holiday??",
-   "at": 1795166484031,
-   "closed": {
-    "paco": 1795176743029,
-    "pit": 1795181507854,
-    "hrithik": 1795346582609
-   }
-  },
-  "1795182610854-pit": {
-   "from": "pit",
-   "text": "Ah i forgot to take it awy, i had it planned because i thought i went to france",
-   "at": 1795182610854,
-   "closed": {
-    "paco": 1795220104159,
-    "pit": 1795251871886,
-    "hrithik": 1795346582609
-   }
+  "1797177138998-hrithik": {
+   "from": "hrithik",
+   "text": "We need dish washyy tabs",
+   "at": 1797177138998
   }
  },
  "jump": {
