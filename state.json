@@ -215,10 +215,6 @@
   "2026-12-13:PM": {
    "by": "hrithik",
    "at": 1797177109875
-  },
-  "2026-12-13:clean:hrithik": {
-   "by": "hrithik",
-   "at": 1797177111637
   }
  },
  "swaps": {
@@ -740,6 +736,10 @@
   "1797177111637-su5t": {
    "t": 1797177111637,
    "text": "Hritik completed weekly cleaning: kitchen (+30)"
+  },
+  "1797318132039-adm1": {
+   "t": 1797318132039,
+   "text": "🛡 Admin: the kitchen (weekly cleaning, Sun 13 Dec) was cleaned by Pit, not Hritik — credited to Pit (+30), no penalty for Hritik"
   }
  },
  "admin": {
@@ -862,6 +862,14 @@
    "by": "pit",
    "at": 1796940014680,
    "confirmedAt": 1796940030687
+  },
+  "2026-12-13:clean:hrithik": {
+   "status": "confirmed",
+   "from": "hrithik",
+   "by": "pit",
+   "at": 1797177111637,
+   "confirmedAt": 1797318132039,
+   "admin": true
   }
  },
  "fakes": {
